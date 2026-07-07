@@ -1,0 +1,116 @@
+@model FantasyWorldCupApplication.Models.ViewModels.CreateFantasyTeamViewModel
+
+@{
+    ViewData["Title"] = "Create Fantasy Team";
+}
+
+<h1 class="text-center" style="color: #0f1d4d">Create Fantasy Team</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row">
+                
+                <div class="col-md-6">
+                    <h3> Team Name </h3>
+                    <input style="border:1px solid black" asp-for="FantasyTeam.Name" class="form-control" />
+                    <span asp-validation-for="FantasyTeam.Name" class="text-danger"></span>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3> Choose League </h3>                
+                    <select style="border:1px solid black" asp-for="FantasyTeam.LeagueId" class="form-control" asp-items="ViewBag.LeagueId"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-bottom:10px" class="text-center mt-4">
+
+        <input type="submit"
+               value="Create Fantasy Team"
+               class="btn btn-success btn-lg px-5" />
+
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+            
+            <div class="card-header text-center" style="background: #0f1d4d; color: white">
+                <strong> Goalkeepeers (Select 1) </strong>
+            </div>
+            
+            <div class="card-body">
+                @foreach (var player in Model.Players.Where(p => p.Position == Position.Goalkeeper))
+                {
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="SelectedPlayerIds" value="@player.Id"
+                               @(Model.SelectedPlayerIds != null && Model.SelectedPlayerIds.Contains(player.Id) ? "checked" : "") />
+                        <img style="border:1px solid black" src="@player.Country.FlagImageUrl" width="25px"/> @player.FirstName @player.LastName               
+                    </div>
+                }
+            </div>
+            
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            
+            <div class="card-header text-center" style="background: #0f1d4d; color: white">
+                <strong> Defenders (Select 3) </strong>
+            </div>
+            
+            <div class="card-body">
+                @foreach (var player in Model.Players.Where(p => p.Position == Position.Defender))
+                {
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="SelectedPlayerIds" value="@player.Id"
+                               @(Model.SelectedPlayerIds != null && Model.SelectedPlayerIds.Contains(player.Id) ? "checked" : "") />
+                        <img style="border:1px solid black" src="@player.Country.FlagImageUrl" width="25px"/> @player.FirstName @player.LastName               
+                    </div>
+                }
+            </div>
+            
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            
+            <div class="card-header text-center" style="background: #0f1d4d; color: white">
+                <strong> Midfielders (Select 4) </strong>
+            </div>
+            
+            <div class="card-body">
+                @foreach (var player in Model.Players.Where(p => p.Position == Position.Midfielder))
+                {
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="SelectedPlayerIds" value="@player.Id"
+                               @(Model.SelectedPlayerIds != null && Model.SelectedPlayerIds.Contains(player.Id) ? "checked" : "") />
+                        <img style="border:1px solid black" src="@player.Country.FlagImageUrl" width="25px"/> @player.FirstName @player.LastName               
+                    </div>
+                }
+            </div>
+            
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            
+            <div class="card-header text-center" style="background: #0f1d4d; color: white">
+                <strong> Forwards (Select 3) </strong>
+            </div>
+            
+            <div class="card-body">
+                @foreach (var player in Model.Players.Where(p => p.Position == Position.Forward))
+                {
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="SelectedPlayerIds" value="@player.Id"
+                               @(Model.SelectedPlayerIds != null && Model.SelectedPlayerIds.Contains(player.Id) ? "checked" : "") />
+                        <img style="border:1px solid black" src="@player.Country.FlagImageUrl" width="25px"/> @player.FirstName @player.LastName               
+                    </div>
+                }
+            </div>
+            
+        </div>
+        
+    </div>
+</form>

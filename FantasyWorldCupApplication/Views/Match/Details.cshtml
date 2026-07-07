@@ -1,0 +1,96 @@
+@model FantasyWorldCupApplication.Models.Match
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div style="display: flex; justify-content: center; align-items: center"> <img style="width:60px; border:1px solid black; margin-right:5px" src="@Model.HomeTeam.FlagImageUrl"/> <strong> @Model.HomeTeam.Name @Model.HomeScore : @Model.AwayScore @Model.AwayTeam.Name </strong> <img style="width:60px; border:1px solid black; margin-left:5px" src="@Model.AwayTeam.FlagImageUrl"/>
+
+</div>
+<h6 style="display:flex; justify-content: center">@Model.MatchDate.ToString("dd/MM/yyyy")</h6>
+<hr />
+
+<div class="row">    
+    <div class="col-md-6">
+        
+        <div class="card shadow-sm p-3" style="border-radius: 10px">
+            <h4> @Model.HomeTeam.Name </h4>
+            
+            <table class="table table-hover align-middle">
+                <tr style="background: #0f1d4d; color: white">
+                    <th>Player</th>
+                    <th>Minutes Played</th>
+                    <th>Goals</th>
+                    <th>Own Goals</th>
+                    <th>Assists</th>
+                    <th>Clean Sheet</th>
+                    <th>Yellow Card</th>
+                    <th>Red Card</th>
+                    <th>Points</th>
+                </tr>
+
+                @foreach (var performance in Model.PlayerPerformances)
+                {
+                    if (performance.Player.CountryId == Model.HomeTeamId)
+                    {
+                        <tr>
+                            <td>@performance.Player.FirstName @performance.Player.LastName</td>
+                            <td>@performance.MinutesPlayed</td>
+                            <td>@performance.Goals</td>
+                            <td>@performance.OwnGoals</td>
+                            <td>@performance.Assists</td>
+                            <td>@performance.CleanSheet</td>
+                            <td>@performance.YellowCards</td>
+                            <td>@performance.RedCards</td>
+                            <td>@performance.Points</td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        
+        <div class="card shadow-sm p-3" style="border-radius: 10px">
+            <h4> @Model.AwayTeam.Name </h4>
+            
+            <table class="table table-hover align-middle">
+                <tr style="background: #0f1d4d; color: white">
+                    <th>Player</th>
+                    <th>Minutes Played</th>
+                    <th>Goals</th>
+                    <th>Own Goals</th>
+                    <th>Assists</th>
+                    <th>Clean Sheet</th>
+                    <th>Yellow Card</th>
+                    <th>Red Card</th>
+                    <th>Points</th>
+                </tr>
+
+                @foreach (var performance in Model.PlayerPerformances)
+                {
+                    if (performance.Player.CountryId == Model.AwayTeamId)
+                    {
+                        <tr>
+                            <td>@performance.Player.FirstName @performance.Player.LastName</td>
+                            <td>@performance.MinutesPlayed</td>
+                            <td>@performance.Goals</td>
+                            <td>@performance.OwnGoals</td>
+                            <td>@performance.Assists</td>
+                            <td>@performance.CleanSheet</td>
+                            <td>@performance.YellowCards</td>
+                            <td>@performance.RedCards</td>
+                            <td>@performance.Points</td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+    </div>
+</div>    
+
+<div style="display: flex; justify-content: center;">
+    <a style="margin-right:5px" class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model?.Id">Edit</a>
+    <a class="btn btn-primary" asp-action="Index">Back to List</a>
+</div>

@@ -1,0 +1,19 @@
+@model FantasyWorldCupApplication.Models.League
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+
+<h3 style="display:flex; justify-content: center">Are you sure you want to delete this League?</h3>
+<hr/>
+<div style="display:flex; justify-content: center">
+    <hr />
+    <h5 style="margin-right:10px">League Name: @Model.Name </h5>
+    <br/>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a class="btn btn-primary" asp-action="Index">Back to List</a>
+    </form>
+</div>

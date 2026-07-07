@@ -1,0 +1,135 @@
+@model FantasyWorldCupApplication.Models.FantasyTeam
+
+@{
+    ViewData["Title"] = "My Fantasy Team";
+}
+
+<h2 style="display:flex; justify-content: center;">@Model.Name</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Manager</h6>
+                <h4>@Model.User.FirstName @Model.User.LastName</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>League</h6>
+                <h4>@Model.League.Name</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Total Points</h6>
+                <h2 class="text-success">@Model.TotalPoints</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-primary text-white text-center">
+                Goalkeeper
+            </div>
+
+            <div class="card-body" style="text-align: center">
+
+                @foreach (var tp in Model.TeamPlayers.Where(p => p.Player.Position == Position.Goalkeeper))
+                {
+                    <p>
+                        <strong>@tp.Player.FirstName @tp.Player.LastName</strong><br />
+                        @tp.Player.Country.Name <br />
+                        Points: @tp.Player.PlayerPerformances.Where(pp => pp.Match.MatchDate >= Model.DateCreated).Sum(p => p.Points)
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-success text-white text-center">
+                Defenders
+            </div>
+
+            <div class="card-body" style="text-align: center">
+
+                @foreach (var tp in Model.TeamPlayers.Where(p => p.Player.Position == Position.Defender))
+                {
+                    <p>
+                        <strong>@tp.Player.FirstName @tp.Player.LastName</strong><br />
+                        @tp.Player.Country.Name <br />
+                        Points: @tp.Player.PlayerPerformances.Where(pp => pp.Match.MatchDate >= Model.DateCreated).Sum(p => p.Points)
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-warning text-dark text-center">
+                Midfielders
+            </div>
+
+            <div class="card-body" style="text-align: center">
+
+                @foreach (var tp in Model.TeamPlayers.Where(p => p.Player.Position == Position.Midfielder))
+                {
+                    <p>
+                        <strong>@tp.Player.FirstName @tp.Player.LastName</strong><br />
+                        @tp.Player.Country.Name <br />
+                        Points: @tp.Player.PlayerPerformances.Where(pp => pp.Match.MatchDate >= Model.DateCreated).Sum(p => p.Points)
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-danger text-white text-center">
+                Forwards
+            </div>
+
+            <div class="card-body" style="text-align: center">
+
+                @foreach (var tp in Model.TeamPlayers.Where(p => p.Player.Position == Position.Forward))
+                {
+                    <p>
+                        <strong>@tp.Player.FirstName @tp.Player.LastName</strong><br />
+                        @tp.Player.Country.Name <br />
+                        Points: @tp.Player.PlayerPerformances.Where(pp => pp.Match.MatchDate >= Model.DateCreated).Sum(p => p.Points)
+                    </p>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

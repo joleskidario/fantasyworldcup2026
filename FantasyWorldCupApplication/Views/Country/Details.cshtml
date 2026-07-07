@@ -1,0 +1,46 @@
+@model FantasyWorldCupApplication.Models.Country
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div style="text-align: center">
+    
+    <span style="min-height:300px">
+        <img style="width:150px; border:1px solid black" src="@Model.FlagImageUrl"/>
+        <h1> @Model.Name </h1>
+    </span>
+    <hr/>
+
+    <h6> Total Value: @Model.Players.Sum(p => p.MarketValue) $ </h6>
+
+
+    <h4> Country Players </h4>
+    <table style=" display:flex; justify-content:center">
+        <tr style="border: 1px solid black">
+            <th style="border: 1px solid black; padding: 2px"> Player </th>
+            <th style="border: 1px solid black; padding: 2px">@Html.DisplayNameFor(model => model.Players.FirstOrDefault().JerseyNumber) </th>
+            <th style="border: 1px solid black; padding: 3px">@Html.DisplayNameFor(model => model.Players.FirstOrDefault().Age) </th>
+            <th style="border: 1px solid black; padding: 3px">@Html.DisplayNameFor(model => model.Players.FirstOrDefault().MarketValue) </th>
+            <th style="border: 1px solid black; padding: 2px">@Html.DisplayNameFor(model => model.Players.FirstOrDefault().Position) </th>
+            <th style="border: 1px solid black; padding: 2px"> Total Points: </th>
+        </tr>
+
+        @foreach (var player in @Model.Players)
+        {
+            <tr style="border: 1px solid black">
+                <td style="border: 1px solid black; padding: 2px"> <a style="text-decoration: none; color:darkcyan" asp-controller="Player" asp-action="Details" asp-route-id="@player.Id"> @player.FirstName @player.LastName </a> </td>
+                <td style="border: 1px solid black; padding: 2px">@player.JerseyNumber</td>
+                <td style="border: 1px solid black; padding: 2px">@player.Age</td>
+                <td style="border: 1px solid black; padding: 2px">@player.MarketValue $</td>
+                <td style="border: 1px solid black; padding: 2px">@player.Position</td>
+                <td style="border: 1px solid black; padding: 2px">@player.PlayerPerformances.Sum(p => p.Points)</td>
+            </tr>
+        }
+    </table>
+    @if (User.IsInRole("Admin")){
+    <a style="margin-top:10px" class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model?.Id">Edit</a>
+    } 
+    <a style="margin-top:10px" class="btn btn-primary" asp-action="Index">Back to List</a>
+</div>
+

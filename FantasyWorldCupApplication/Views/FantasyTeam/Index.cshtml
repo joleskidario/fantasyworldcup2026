@@ -1,0 +1,48 @@
+@model IEnumerable<FantasyWorldCupApplication.Models.FantasyTeam>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 style="display:flex; justify-content: center">List of Fantasy Teams</h1>
+<hr/>
+<div class="card shadow-sm" style="border-radius:15px">
+<table class="table table-hover align-middle mb-0">
+    <thead style="background: #0f1d4d; color: white">
+        <tr class="text-center">
+            <th style="width: 50%">
+                Fantasy Team & Manager
+            </th>
+            <th style="width: 25%">
+                League            
+            </th>
+            <th style="width: 15%">
+                Total Points
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr class="text-center">
+            <td>
+                <a style="text-decoration: none; color: #0f1d4d; font-weight: bold; font-size: 20px" asp-action="Details" asp-route-id="@item.Id"> @item.Name </a>
+                <br/>
+                <span style="font-size:14px"> @item.User.FirstName @item.User.LastName </span>
+                </td>
+                <td>
+                    <a style="text-decoration: none; color: #0f1d4d" asp-controller="League" asp-action="Details" asp-route-id="@item.LeagueId"> @item.League.Name </a>
+                </td>
+            <td>
+                @item.TotalPoints
+                </td>
+            
+            @if (User.IsInRole("Admin")){
+                <td>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            }
+        </tr>
+}
+    </tbody>
+</table>
+</div>

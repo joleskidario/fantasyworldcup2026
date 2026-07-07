@@ -1,0 +1,49 @@
+@model IEnumerable<FantasyWorldCupApplication.Models.Country>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 style="display: flex; justify-content: center">Countries at World Cup</h1>
+
+<div style="display:flex; justify-content: center">
+    <table style="width:500px" class="table table-striped table-sm">
+        <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FlagImageUrl)
+            </th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>
+                    <a style="text-decoration: none; font-weight:bold; color:darkgreen;" asp-action="Details" asp-route-id="@item.Id">
+                        @item.Name
+                    </a>
+                </td>
+                <td>
+                    <div style="border: 1px solid black; width: 72px">
+                        <img width="70px" src="@item.FlagImageUrl"/>
+                    </div>
+                </td>
+                @if (User.IsInRole("Admin")) {
+                    <td>
+                        <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+
+</div>   
+@if (User.IsInRole("Admin")) {
+<a style="display: flex; width: 150px; justify-content: center" class="btn btn-primary" asp-action="Create">Create New</a>
+}

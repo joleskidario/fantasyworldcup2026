@@ -1,0 +1,22 @@
+@model FantasyWorldCupApplication.Models.Country
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h3 style="display:flex; justify-content: center">Are you sure you want to delete this Country?</h3>
+<hr />
+
+<div style="display:flex; justify-content: center; align-items: center">
+    <hr />
+    <h5 style="margin-right:10px">@Model.Name </h5>
+    <img style="width:70px; margin-right:20px" src="@Model.FlagImageUrl"/>
+    <br/>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <input type="submit" value="Delete" class="btn btn-danger" />
+            <a class="btn btn-primary" asp-action="Index">Back to List</a>
+        </form>
+
+</div>

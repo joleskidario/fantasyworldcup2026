@@ -1,0 +1,152 @@
+﻿@model FantasyWorldCupApplication.Models.ViewModels.ManagePerformanceViewModel
+
+<div class="card shadow-sm mb-4" style="border-radius: 10px;">
+    <div class="card-body text-center">
+        
+        <h2 style="color:#0f1d4d">
+            <img src="@Model.Match.HomeTeam.FlagImageUrl" width="60" style="margin-right: 10px"/>
+            @Model.Match.HomeTeam.Name
+        
+        <span class="badge bg-dark fs-4 mx-3 px-4 py-2"> @Model.Match.HomeScore : @Model.Match.AwayScore </span>
+        @Model.Match.AwayTeam.Name
+        <img src="@Model.Match.AwayTeam.FlagImageUrl" width="60" style="margin-left:10px"/>
+        </h2>
+    </div>
+</div>
+<h5 class="text-center mb-4">
+    @Model.Match.MatchDate.ToString("dd/MM/yyyy")
+</h5>
+
+
+<form asp-action="ManagePerformance">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Match.Id"/>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3" style="border-radius: 10px">
+
+            <h4 class="text-center mb-3 fw-bold">@Model.Match.HomeTeam.Name</h4>
+
+            <table class="table table-hover align-middle text-center">
+
+                <tr style="background: #0f1d4d; color: white" class="text-center">
+                    <th>Player</th>
+                    <th>G</th>
+                    <th>A</th>
+                    <th>Min</th>
+                    <th>YC</th>
+                    <th>RC</th>
+                    <th>CS</th>
+                    <th>OG</th>
+                </tr>
+
+
+                @for (int i = 0; i < Model.PlayerPerformances.Count; i++)
+                {
+                    if (Model.PlayerPerformances[i].Player.CountryId != Model.Match.HomeTeamId)
+                    {
+                        continue;
+                    }
+
+                    <tr>
+
+                        <input type="hidden" asp-for="PlayerPerformances[i].PlayerId"/>
+
+                        <td>
+                            <a asp-controller="Player" asp-action="Details" asp-route-id="@Model.PlayerPerformances[i].PlayerId"
+                               style="text-decoration: none; color: #0f1d4d; font-weight: bold">
+                                @Model.PlayerPerformances[i].Player.FirstName
+                                @Model.PlayerPerformances[i].Player.LastName
+                            </a>
+                        </td>
+
+                        <td><input asp-for="PlayerPerformances[i].Goals" style="width:45px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].Assists" style="width:45px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].MinutesPlayed" style="width:55px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].YellowCards" style="width:45px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].RedCards" style="width:45px"/></td>
+
+                        <td>
+                            <input asp-for="PlayerPerformances[i].CleanSheet"
+                                   style="border:1px solid black" class="form-check-input"/>
+                        </td>
+
+                        <td><input asp-for="PlayerPerformances[i].OwnGoals" style="width:45px"/></td>
+                    </tr>
+                }
+
+            </table>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+            <h4 class="text-center mb-3 fw-bold">@Model.Match.AwayTeam.Name</h4>
+
+            <table class="table table-hover align-middle text-center">
+
+                <tr style="background: #0f1d4d; color: white" class="text-center">
+                    <th>Player</th>
+                    <th>G</th>
+                    <th>A</th>
+                    <th>Min</th>
+                    <th>YC</th>
+                    <th>RC</th>
+                    <th>CS</th>
+                    <th>OG</th>
+                </tr>
+                @for (int i = 0; i < Model.PlayerPerformances.Count; i++)
+                {
+                    if (Model.PlayerPerformances[i].Player.CountryId != Model.Match.AwayTeamId)
+                    {
+                        continue;
+                    }
+
+                    <tr>
+
+                        <input type="hidden" asp-for="PlayerPerformances[i].PlayerId"/>
+
+                        <td>
+                            @Model.PlayerPerformances[i].Player.FirstName
+                            @Model.PlayerPerformances[i].Player.LastName
+                        </td>
+
+                        <td><input asp-for="PlayerPerformances[i].Goals" style="width:45px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].Assists" style="width:45px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].MinutesPlayed" style="width:55px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].YellowCards" style="width:45px"/></td>
+
+                        <td><input asp-for="PlayerPerformances[i].RedCards" style="width:45px"/></td>
+
+                        <td>
+                            <input asp-for="PlayerPerformances[i].CleanSheet"
+                                   style="border:1px solid black" class="form-check-input"/>
+                        </td>
+
+                        <td><input asp-for="PlayerPerformances[i].OwnGoals" style="width:45px"/></td>
+
+                    </tr>
+                }
+
+            </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <input type="submit"
+               value="Save Match Performance"
+               class="btn btn-success btn-lg"/>
+    </div>
+
+</form>

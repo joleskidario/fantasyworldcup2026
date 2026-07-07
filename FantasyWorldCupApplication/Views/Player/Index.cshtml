@@ -1,0 +1,75 @@
+@model IEnumerable<FantasyWorldCupApplication.Models.Player>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 style="display: flex; justify-content: center">List of Players</h1>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <span>
+        
+        <input style="max-width: 300px; border: 1px solid black" type="text" name="searchString" class="form-control" placeholder="Search by name or country ..."/>
+        <button style="margin-top: 5px" class="btn btn-primary" type="submit"> Search </button>
+    </span>
+    @if (User.IsInRole("Admin"))
+    {
+    <p style="display:flex; margin-top:10px; justify-content: center">
+        <a class="btn btn-primary" asp-action="Create">Add New Player</a>
+    </p>
+    }
+</form>
+
+<div class="card shadow-sm" style="border-radius:15px">
+    <table class="table table-hover align-middle mb-0">
+    <tr class="text-center" style="background: #0f1d4d">
+        <th> Player </th>
+            
+        <th>
+            Position
+        </th>
+        <th>
+            Age
+        </th>
+        <th>
+            Market Value
+        </th>
+        <th>
+            Jersey Number
+        </th>
+        <th>
+            Country
+        </th>
+    </tr>
+        
+    @foreach (var item in Model) {
+        <tr class="text-center">
+            <td>
+                <a style="text-decoration: none; color:#0f1d4d; font-weight: bold" asp-controller="Player" asp-action="Details" asp-route-id="@item.Id"> @item.FirstName @item.LastName </a>
+            </td>
+            <td>
+                @item.Position
+            </td>
+            <td>
+                @item.Age
+            </td>
+            <td>
+                @item.MarketValue$
+            </td>
+            <td>
+                @item.JerseyNumber
+            </td>
+            <td>
+                <span> @item.Country.Name <img src="@item.Country.FlagImageUrl" style="width:20px; margin-left: 5px"/> </span>
+            </td>
+            @if (User.IsInRole("Admin"))
+            {
+                <td>
+                    <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            }
+        </tr>
+    }
+</table>
+</div>

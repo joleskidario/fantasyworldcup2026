@@ -1,0 +1,261 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if (!User.Identity.IsAuthenticated)
+{
+    <div style=" color:white; display:flex; justify-content:center; align-items:center; min-height:100vh;
+                    background-image:url('https://en.logodownload.org/wp-content/uploads/2026/06/2026-fifa-world-cup-logo-20.png');
+                    background-size:500px;
+                    background-position:center; background-repeat:no-repeat">
+
+        <div style="background-color:rgba(0,0,0,0.65); padding:50px; border-radius:20px; text-align: center">
+
+            <h1 style="font-size:55px; font-weight: bold">
+                Fantasy World Cup 2026
+            </h1>
+
+            <p style="font-size: 25px">
+                Build your dream national team, earn points from real matches
+                and compete against other managers.
+            </p>
+
+            <div class="mt-5">
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-primary btn-lg me-3">
+                    Login
+                </a>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-primary btn-lg me-3">
+                    Register
+                </a>
+            </div>
+        </div>
+    </div>
+}
+
+else if (User.IsInRole("Admin"))
+{
+    <div style="background:#0f1d4d;
+                padding:40px;
+                border-radius:20px;">
+
+        <h1 class="text-center text-white mb-5">
+            Welcome Back, Admin!
+        </h1>
+
+        <div class="row">
+
+            <!-- LEFT CARD -->
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card shadow-lg border-0 text-center"
+                     style="border-radius:20px; height:100%;">
+
+                    <div class="card-body p-5">
+
+                        <img src="https://en.logodownload.org/wp-content/uploads/2026/06/2026-fifa-world-cup-logo-20.png"
+                             style="width:180px;"
+                             class="mb-4"/>
+
+                        <h2 class="mb-4">
+                            FIFA World Cup 2026
+                        </h2>
+
+                        <hr/>
+
+                        <div class="d-grid gap-3">
+
+                            <a asp-controller="Match"
+                               asp-action="Index"
+                               class="btn btn-primary btn-lg">
+                                Matches (@ViewBag.MatchCount)
+                            </a>
+
+                            <a asp-controller="Country"
+                               asp-action="Index"
+                               class="btn btn-success btn-lg">
+                                Countries (@ViewBag.CountryCount)
+                            </a>
+
+                            <a asp-controller="Player"
+                               asp-action="Index"
+                               class="btn btn-warning btn-lg">
+                                Players (@ViewBag.PlayerCount)
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT CARD -->
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card shadow-lg border-0"
+                     style="border-radius:20px; height:100%;">
+
+                    <div class="card-body p-5">
+
+                        <h2 class="text-center mb-4">
+                            Administration
+                        </h2>
+
+                        <hr/>
+
+                        <h5 class="text-secondary">
+                            Leagues
+                        </h5>
+
+                        <h2 class="mb-4">
+                            @ViewBag.LeagueCount
+                        </h2>
+
+                        <a asp-controller="League"
+                           asp-action="Index"
+                           class="btn btn-primary btn-lg w-100 mb-4">
+                            Open Leagues
+                        </a>
+
+                        <h5 class="text-secondary">
+                            Fantasy Teams
+                        </h5>
+
+                        <h2 class="mb-4">
+                            @ViewBag.FantasyTeamCount
+                        </h2>
+
+                        <a asp-controller="FantasyTeam"
+                           asp-action="Index"
+                           class="btn btn-success btn-lg w-100">
+                            Open Fantasy Teams
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+
+else if (User.IsInRole("Manager"))
+{
+    <div style="background:#0f1d4d;
+            padding:40px;
+            border-radius:10px;">
+
+        <h1 class="text-center text-white mb-5">
+            Welcome Back, @User.Identity.Name!
+        </h1>
+
+        <div class="row">
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card shadow-lg border-0"
+                     style="border-radius:20px; height:100%;">
+
+                    <div class="card-body p-5">
+
+                        <h2 class="text-center mb-4">
+                            My Fantasy Team
+                        </h2>
+
+                        <hr />
+
+                        <h5 class="text-secondary">
+                            Fantasy Team
+                        </h5>
+
+                        <h2 class="mb-4">
+                            @ViewBag.TeamName
+                        </h2>
+
+                        <h5 class="text-secondary">
+                            League
+                        </h5>
+
+                        <h2 class="mb-4">
+                            @ViewBag.LeagueName
+                        </h2>
+
+                        <h5 class="text-secondary">
+                            Total Points
+                        </h5>
+
+                        <h2 class="text-success mb-5">
+                            @ViewBag.TotalPoints
+                        </h2>
+
+                        <div class="d-grid">
+
+                            <a asp-controller="FantasyTeam"
+                               asp-action="MyTeam"
+                               class="btn btn-success btn-lg">
+
+                                My Fantasy Team
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+
+                <div class="card shadow-lg border-0 text-center"
+                     style="border-radius:20px; background:white; height:100%;">
+
+                    <div class="card-body p-5">
+
+                        <img src="https://en.logodownload.org/wp-content/uploads/2026/06/2026-fifa-world-cup-logo-20.png"
+                             style="width:220px;"
+                             class="mb-4" />
+
+                        <h2 class="mb-3">
+                            FIFA World Cup 2026
+                        </h2>
+
+                        <p class="mb-5" style="font-size:18px;">
+                            Check every match, results and player performances.
+                        </p>
+
+                        <div class="d-grid">
+
+                            <a asp-controller="Match"
+                               asp-action="Index"
+                               class="btn btn-primary btn-lg">
+
+                                Match Results
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}

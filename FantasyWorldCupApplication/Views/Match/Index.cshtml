@@ -1,0 +1,68 @@
+@model IEnumerable<FantasyWorldCupApplication.Models.Match>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 style="display:flex; justify-content: center; margin-left: 60px">Match Results</h1>
+
+<div class="card shadow-lg border-0" style="border-radius:20px">
+    <table class="table table-hover align-middle mb-0">
+        <thead style="background: #0f1d4d; color:white">
+        <tr class="text-center">
+            <th>
+                Home Team
+            </th>
+            <th> Result </th>
+            <th>
+                Away Team
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="text-center">
+                <td>
+                    <img src="@item.HomeTeam.FlagImageUrl" style="width:25px; margin-right: 7px; border: 1px solid black"/>
+                    <a style="text-decoration: none; font-weight: bold; color: #0f1d4d" asp-controller="Country" asp-action="Details" asp-route-id="@item.HomeTeamId"> @item.HomeTeam.Name </a>
+                </td>
+                <td>
+                    <a class="btn btn-dark" asp-action="Details" asp-route-id="@item.Id"> <strong> @item.HomeScore : @item.AwayScore </strong> </a>
+                </td>
+                <td>
+                    <a style="text-decoration: none; font-weight: bold; color: #0f1d4d" asp-controller="Country" asp-action="Details" asp-route-id="@item.AwayTeamId"> @item.AwayTeam.Name </a>
+                    <img src="@item.AwayTeam.FlagImageUrl" style="width: 25px; margin-left: 7px; border: 1px solid black"/>
+                </td>
+
+
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <tr style="margin-left: 10px">
+                        <td></td>
+                        <td class="text-center pb-4">
+
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-secondary btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+
+                        </td>
+                        <td></td>
+                    </tr>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+   
+</div> 
+@if (User.IsInRole("Admin"))
+{
+    <p style="display: flex; justify-content: center; margin-left:60px">
+<a style="width:200px" class="btn btn-primary" asp-action="Create">Add New Match</a> </p>
+}

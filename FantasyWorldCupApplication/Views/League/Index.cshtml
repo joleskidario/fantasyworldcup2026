@@ -1,0 +1,28 @@
+@model IEnumerable<FantasyWorldCupApplication.Models.League>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 style="display:flex; justify-content: center; color:#0f1d4d">Leagues</h1>
+
+
+
+<div style="display:flex; justify-content: center">
+    
+        @foreach (var item in Model) {
+            <div class="card shadow border-0 h-100" style="border-radius:15px">
+                <div class="card-body text-center">
+        <a asp-action="Details" asp-route-id="@item.Id"> <h4> @item.Name </h4></a>
+        <p> Fantasy Teams: @item.FantasyTeams.Count() </p>
+                </div>
+    </div>
+            
+        }
+
+</div>
+@if (User.IsInRole("Admin")){
+<p style="display: flex; justify-content: center">
+    <a style="display:flex; max-width:200px; text-decoration:none; justify-content: center" class="btn btn-primary" asp-action="Create">Create New</a>
+</p>
+}
